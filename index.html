@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Krishi Raksha Kendra</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f9f4; color: #333; line-height: 1.6; padding-bottom: 60px; position: relative; }
+        .navbar { background-color: #1e5631; padding: 15px 20px; display: flex; justify-content: flex-start; position: sticky; top: 0; z-index: 100; }
+        .menu-icon { cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; z-index: 1001; }
+        .menu-icon div { height: 3px; width: 100%; background-color: white; border-radius: 3px; transition: all 0.3s ease; }
+        .sidebar { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background-color: #1a4427; box-shadow: 5px 0 15px rgba(0,0,0,0.2); transition: left 0.3s ease; padding: 80px 30px 30px 30px; z-index: 1000; }
+        .sidebar a { display: block; color: white; text-decoration: none; font-size: 1.2rem; margin-bottom: 25px; font-weight: 500; transition: color 0.2s; }
+        .sidebar a:hover { color: #a3e284; }
+        .sidebar.active { left: 0; }
+        .menu-icon.toggle .line1 { transform: rotate(45deg) translate(5px, 6px); }
+        .menu-icon.toggle .line2 { opacity: 0; }
+        .menu-icon.toggle .line3 { transform: rotate(-45deg) translate(5px, -6px); }
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 999; }
+        .overlay.active { display: block; }
+        header { background: linear-gradient(135deg, #1e5631, #4c9a2a); color: white; text-align: center; padding: 40px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .logo-container { width: 130px; height: 130px; margin: 0 auto 15px; }
+        .main-title { font-size: 3rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); text-transform: uppercase; }
+        .subtitle { font-size: 1.4rem; font-weight: 600; color: #ffd700; letter-spacing: 0.5px; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .welcome-box { background: white; padding: 35px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 5px solid #4c9a2a; text-align: center; margin-bottom: 40px; }
+        .welcome-box h2 { color: #1e5631; margin-bottom: 15px; font-size: 2rem; }
+        .welcome-box p { color: #666; font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+        footer { background-color: #1e5631; color: white; text-align: center; padding: 15px; position: fixed; bottom: 0; width: 100%; font-size: 0.9rem; z-index: 998; }
+        @media (max-width: 768px) { .main-title { font-size: 2rem; } .subtitle { font-size: 1.1rem; } }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="menu-icon" id="menuBtn">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebarMenu">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="location.html">Our Location 📍</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="overlay" id="menuOverlay"></div>
+    <header>
+        <div class="logo-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+                <path d="M 250,50 C 340,50 400,80 400,160 C 400,280 320,360 250,410 C 180,360 100,280 100,160 C 100,80 160,50 250,50 Z" fill="rgba(0,0,0,0.15)" stroke="#ffd700" stroke-width="8" />
+                <path d="M 130,160 C 130,95 220,95 250,95 C 280,95 370,95 370,160 C 370,250 290,320 250,360" fill="none" stroke="#ffd700" stroke-width="3" stroke-dasharray="6,6" opacity="0.6"/>
+                <path d="M 250,280 C 210,240 180,180 200,140 C 230,140 245,190 250,220 Z" fill="#a3e284" />
+                <path d="M 250,280 C 290,240 320,180 300,140 C 270,140 255,190 250,220 Z" fill="#a3e284" />
+                <path d="M 250,300 L 250,120" stroke="#ffd700" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="main-title">Kisan Krishi Raksha Kendra</div>
+        <div class="subtitle">Owner: Dr. Ajay Kumar Verma</div>
+    </header>
+    <div class="container">
+        <div class="welcome-box">
+            <h2>Welcome to Our Center</h2>
+            <p>Providing premium agricultural support, crop protection solutions, and expert guidance to empower farmers for a better tomorrow. You can write your own text here.</p>
+        </div>
+ <div class="container">
+        <div class="content-box">
+            <h2 class="page-title">Our Store Categories</h2>
+            <div class="list-group">
+                
+                <!-- Category 1: Seeds -->
+                <div class="list-item">
+                    <div>
+                        <h3>🌱 Seeds</h3>
+                        <p>We provide high-yield, certified, and disease-resistant seeds optimized for outstanding crop production and better farming outputs.</p>
+                    </div>
+                    <a href="seeds-list.html" class="view-link">View</a>
+                </div>
+                
+                <!-- Category 2: Fertilizers -->
+                <div class="list-item">
+                    <div>
+                        <h3>🧪 Fertilizers</h3>
+                        <p>Discover our top-grade organic and chemical soil fertilizers engineered to enrich soil nutrients and maximize your field growth efficiently.</p>
+                    </div>
+                    <a href="fertilizers-list.html" class="view-link">View</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <footer>&copy; 2026 Kisan Krishi Raksha Kendra. All Rights Reserved.</footer>
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebarMenu = document.getElementById('sidebarMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function toggleMenu() {
+            menuBtn.classList.toggle('toggle');
+            sidebarMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>
